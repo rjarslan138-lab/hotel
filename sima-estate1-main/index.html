@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiamEstates — Buy, Sell &amp; Rent Property in Thailand</title>
+  <meta name="description"
+    content="Discover premium properties for sale and rent across Bangkok, Phuket, Chiang Mai and beyond. Thailand's trusted real estate platform.">
+  <meta name="author" content="SiamEstates">
+  <link rel="canonical" href="/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SiamEstates — Buy, Sell &amp; Rent Property in Thailand">
+  <meta property="og:description"
+    content="Discover premium properties for sale and rent across Bangkok, Phuket, Chiang Mai and beyond. Thailand's trusted real estate platform.">
+  <meta property="og:image"
+    content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c9d69788-2b6a-4c0b-9f49-62a89738203e/id-preview-b80f2e75--c157c9ad-8baf-46b2-a05f-02babdb5a72d.lovable.app-1777577019501.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SiamEstates — Buy, Sell &amp; Rent Property in Thailand">
+  <meta name="twitter:description"
+    content="Discover premium properties for sale and rent across Bangkok, Phuket, Chiang Mai and beyond. Thailand's trusted real estate platform.">
+  <meta name="twitter:image"
+    content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c9d69788-2b6a-4c0b-9f49-62a89738203e/id-preview-b80f2e75--c157c9ad-8baf-46b2-a05f-02babdb5a72d.lovable.app-1777577019501.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Siam Estates home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+            <path
+              d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+        </span>
+        <span class="brand-name"><span class="brand-siam">Siam</span><span class="brand-accent">Estates</span></span>
+      </a>
+
+      <ul class="site-nav-links">
+        <li><a href="#top" class="site-nav-link is-active">Home</a></li>
+        <li><a href="listings.html" class="site-nav-link">Listings</a></li>
+        <li><a href="add-property.html" class="site-nav-link">Add Property</a></li>
+        <li><a href="contact.html" class="site-nav-link">Contact</a></li>
+      </ul>
+
+      <div class="site-nav-cta">
+        <a href="login.html" class="site-nav-link site-nav-link--ghost">Login</a>
+        <a href="signup.html" class="btn btn-nav-signup">Sign Up</a>
+      </div>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"
+        aria-controls="mobileDrawer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-drawer-links">
+        <li><a href="#top" class="mobile-drawer-link">Home</a></li>
+        <li><a href="listings.html" class="mobile-drawer-link">Listings</a></li>
+        <li><a href="#add-property" class="mobile-drawer-link">Add Property</a></li>
+        <li><a href="#contact" class="mobile-drawer-link">Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-cta">
+        <a href="login.html" class="btn btn-outline-dark btn-block">Login</a>
+        <a href="signup.html" class="btn btn-nav-signup btn-block">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="main">
+    <section class="hero" aria-label="Hero">
+      <img class="hero-bg" src="./assets/1.jpg" alt="Luxury villa with infinity pool overlooking the ocean in Thailand"
+        width="1920" height="1280" fetchpriority="high">
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-tag">Thailand's premier real estate</div>
+          <h1 class="hero-title">Find your perfect home in <span>Thailand</span></h1>
+          <p class="hero-desc">Discover thousands of premium properties for sale and rent across Bangkok, Phuket,
+            Chiang Mai, and beyond.</p>
+
+          <form class="search-box" id="searchForm" action="listings.html" method="get" role="search"
+            aria-label="Property search">
+            <div class="search-tabs-wrap">
+              <div class="search-tabs" role="tablist" aria-label="Listing type">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true">Buy</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false">Rent</button>
+              </div>
+            </div>
+            <div class="search-fields">
+              <div class="field-group large">
+                <label class="visually-hidden" for="q">Location</label>
+                <input id="q" name="q" type="search" placeholder="Location, city or area" class="search-input"
+                  autocomplete="off">
+              </div>
+              <div class="field-group">
+                <label class="visually-hidden" for="type">Property type</label>
+                <select id="type" name="type" class="search-select" aria-label="Property type">
+                  <option value="" selected disabled>Property type</option>
+                  <option value="condo">Condo</option>
+                  <option value="villa">Villa</option>
+                  <option value="house">House</option>
+                  <option value="townhouse">Townhouse</option>
+                  <option value="apartment">Apartment</option>
+                </select>
+                <div class="field-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2 4l4 4 4-4" stroke="#999" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="visually-hidden" for="price">Max price</label>
+                <select id="price" name="price" class="search-select" aria-label="Max price">
+                  <option value="" selected disabled>Max price</option>
+                  <option value="50000">฿50,000</option>
+                  <option value="5000000">฿5M</option>
+                  <option value="15000000">฿15M</option>
+                  <option value="50000000">฿50M</option>
+                  <option value="any">Any</option>
+                </select>
+                <div class="field-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2 4l4 4 4-4" stroke="#999" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+              <button class="btn btn-primary search-submit" type="submit">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                Search
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-label="Statistics">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">12,500+</div>
+          <div class="stat-label">Properties listed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4,200+</div>
+          <div class="stat-label">Happy clients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">350+</div>
+          <div class="stat-label">Expert agents</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">60+</div>
+          <div class="stat-label">Cities covered</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured" class="section section-surface" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Handpicked</p>
+            <h2 id="featured-heading" class="section-title-inline">Featured properties</h2>
+          </div>
+          <a href="listings.html" class="btn btn-outline-muted">View all
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" class="btn-icon-end" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="property-grid">
+          <!-- Dynamically populated by script.js -->
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="destinations" class="section section-muted" aria-labelledby="dest-heading">
+      <div class="container">
+        <div class="section-intro">
+          <p class="section-kicker">Explore</p>
+          <h2 id="dest-heading" class="section-title-inline">Popular destinations</h2>
+        </div>
+        <div class="dest-grid">
+          <a class="dest-card" href="bangkok.html">
+            <span class="dest-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
+              </svg>
+            </span>
+            <span class="dest-name">Bangkok</span><br>
+            <span class="dest-count">1240 listings</span>
+          </a>
+          <a class="dest-card" href="phuket.html">
+            <span class="dest-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
+              </svg>
+            </span>
+            <span class="dest-name">Phuket</span><br>
+            <span class="dest-count">860 listings</span>
+          </a>
+          <a class="dest-card" href="chiang-mai.html">
+            <span class="dest-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
+              </svg>
+            </span>
+            <span class="dest-name">Chiang Mai</span><br>
+            <span class="dest-count">540 listings</span>
+          </a>
+          <a class="dest-card" href="pattaya.html">
+            <span class="dest-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
+              </svg>
+            </span>
+            <span class="dest-name">Pattaya</span><br>
+            <span class="dest-count">720 listings</span>
+          </a>
+          <a class="dest-card" href="koh-samui.html">
+            <span class="dest-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
+              </svg>
+            </span>
+            <span class="dest-name">Koh Samui</span><br>
+            <span class="dest-count">310 listings</span>
+          </a>
+          <a class="dest-card" href="hua-hin.html">
+            <span class="dest-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
+              </svg>
+            </span>
+            <span class="dest-name">Hua Hin</span><br>
+            <span class="dest-count">280 listings</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="listings" class="section section-surface" aria-labelledby="listings-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Fresh listings</p>
+            <h2 id="listings-heading" class="section-title-inline">Recently added</h2>
+          </div>
+          <a href="listings.html" class="btn btn-outline-muted">View all
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" class="btn-icon-end" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="property-grid">
+          <!-- Dynamically populated by script.js -->
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-intro section-intro--narrow">
+          <p class="section-kicker">Why SiamEstates</p>
+          <h2 id="why-heading" class="section-title-inline">A trusted partner for every move</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1-1z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="why-title">Verified Listings</h3>
+            <p class="why-text">Every property is reviewed and verified by our team for accuracy.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 class="why-title">Expert Agents</h3>
+            <p class="why-text">Local specialists across Thailand to guide you every step of the way.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+              </svg>
+            </div>
+            <h3 class="why-title">Best Market Insights</h3>
+            <p class="why-text">Up-to-date pricing data and market trends to make informed decisions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="add-property" class="section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-banner cta-banner--key">
+          <svg class="cta-key-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path
+              d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+            <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+          </svg>
+          <h2 id="cta-heading" class="cta-title">Ready to list your property?</h2>
+          <p class="cta-desc">Reach thousands of qualified buyers and renters. List your property today and let our
+            agents do the rest.</p>
+          <div class="cta-actions">
+            <a href="#contact" class="btn btn-accent btn-cta">List a Property</a>
+            <a href="#contact" class="btn btn-outline btn-cta-outline">Talk to an agent</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="#top">
+            <span class="footer-brand-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                <path
+                  d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              </svg>
+            </span>
+            <span class="footer-brand-text-strong">SiamEstates</span>
+          </a>
+          <p class="footer-brand-text">Thailand's premier real estate platform for buying, selling, and renting
+            properties nationwide.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-list">
+            <li><a href="listings.html">All Listings</a></li>
+            <li><a href="listings.html">For Sale</a></li>
+            <li><a href="listings.html">For Rent</a></li>
+            <li><a href="add-property.html">List a Property</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-list">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Our Agents</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Get in touch</h4>
+          <ul class="footer-list footer-list--contact">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              hello@siamestates.com
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              +66 2 123 4567
+            </li>
+          </ul>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-wrap">
+      <div class="container footer-bottom">© 2026 SiamEstates. All rights reserved.</div>
+    </div>
+  </footer>
+
+
+  <script src="properties.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

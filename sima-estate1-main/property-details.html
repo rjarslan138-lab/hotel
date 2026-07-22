@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details — SiamEstates</title>
+  <meta name="description" content="View full details, photos, and contact an agent for this premium property.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Property Details Specific Styles */
+    .property-details-page {
+      padding-top: 80px;
+      /* Space for fixed header */
+    }
+
+    /* Gallery Section */
+    .property-gallery {
+      padding: 24px 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 250px 250px;
+      gap: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .gallery-main {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
+
+    .gallery-main img,
+    .gallery-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-side {
+      grid-column: 2 / 3;
+    }
+
+    /* Details Layout */
+    .property-content-wrap {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 48px;
+      padding: 48px 0;
+    }
+
+    @media (max-width: 992px) {
+      .property-content-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 400px 200px 200px;
+      }
+
+      .gallery-main {
+        grid-column: 1 / -1;
+        grid-row: 1 / 2;
+      }
+
+      .gallery-side {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Header Info */
+    .prop-header {
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 32px;
+    }
+
+    .prop-badges {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .prop-title {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      color: var(--text-color);
+      margin-bottom: 12px;
+    }
+
+    .prop-location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-light);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .prop-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    /* Meta Info / Key Features */
+    .prop-meta-grid {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .prop-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prop-meta-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      color: var(--primary-color);
+    }
+
+    .prop-meta-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prop-meta-label {
+      font-size: 0.875rem;
+      color: var(--text-light);
+    }
+
+    .prop-meta-value {
+      font-weight: 600;
+      font-size: 1.125rem;
+    }
+
+    /* Description */
+    .prop-section {
+      margin-bottom: 48px;
+    }
+
+    .prop-section-title {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      margin-bottom: 24px;
+      color: var(--text-color);
+    }
+
+    .prop-desc {
+      line-height: 1.8;
+      color: var(--text-light);
+      font-size: 1.125rem;
+    }
+
+    .prop-desc p {
+      margin-bottom: 16px;
+    }
+
+    /* Amenities */
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .amenity-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      color: var(--text-color);
+    }
+
+    .amenity-item svg {
+      color: var(--primary-color);
+    }
+
+    /* Agent Sidebar */
+    .agent-sidebar {
+      position: sticky;
+      top: 100px;
+    }
+
+    .agent-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-color);
+    }
+
+    .agent-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .agent-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .agent-info h4 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .agent-info p {
+      color: var(--text-light);
+      font-size: 0.875rem;
+    }
+
+    .contact-form .form-group {
+      margin-bottom: 16px;
+    }
+
+    .contact-form .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .contact-form textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .btn-contact {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.125rem;
+      margin-top: 8px;
+    }
+
+    .contact-methods {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-method-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      transition: all 0.2s ease;
+    }
+
+    .contact-method-btn:hover {
+      background: var(--bg-alt);
+    }
+
+    .contact-method-btn.whatsapp {
+      background: #25D366;
+      color: #fff;
+      border-color: #25D366;
+    }
+
+    .contact-method-btn.whatsapp:hover {
+      background: #128C7E;
+    }
+  </style>
+</head>
+
+<body class="property-details-page">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="index.html" aria-label="Siam Estates home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+            <path
+              d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+        </span>
+        <span class="brand-name"><span class="brand-siam">Siam</span><span class="brand-accent">Estates</span></span>
+      </a>
+
+      <ul class="site-nav-links">
+        <li><a href="index.html" class="site-nav-link">Home</a></li>
+        <li><a href="listings.html" class="site-nav-link is-active">Listings</a></li>
+        <li><a href="add-property.html" class="site-nav-link">Add Property</a></li>
+        <li><a href="contact.html" class="site-nav-link">Contact</a></li>
+      </ul>
+
+      <div class="site-nav-cta">
+        <a href="login.html" class="site-nav-link site-nav-link--ghost">Login</a>
+        <a href="signup.html" class="btn btn-nav-signup">Sign Up</a>
+      </div>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"
+        aria-controls="mobileDrawer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-drawer-links">
+        <li><a href="index.html" class="mobile-drawer-link">Home</a></li>
+        <li><a href="listings.html" class="mobile-drawer-link">Listings</a></li>
+        <li><a href="add-property.html" class="mobile-drawer-link">Add Property</a></li>
+        <li><a href="contact.html" class="mobile-drawer-link">Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-cta">
+        <a href="login.html" class="btn btn-outline-dark btn-block">Login</a>
+        <a href="signup.html" class="btn btn-nav-signup btn-block">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Gallery -->
+    <section class="property-gallery">
+      <div class="container">
+        <div class="gallery-grid">
+          <div class="gallery-item gallery-main">
+            <img src="./2.jpg" alt="Property main view" loading="lazy">
+          </div>
+          <div class="gallery-item gallery-side">
+            <img src="./4.jpg" alt="Property interior" loading="lazy">
+          </div>
+          <div class="gallery-item gallery-side">
+            <img src="./7.jpg" alt="Property view" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details Content -->
+    <section class="property-details">
+      <div class="container">
+        <div class="property-content-wrap">
+
+          <div class="property-main-content">
+            <div class="prop-header">
+              <div class="prop-badges">
+                <span class="badge badge-primary">For Rent</span>
+                <span class="badge badge-accent">Featured</span>
+              </div>
+              <h1 class="prop-title">Seaview Studio Apartment</h1>
+              <div class="prop-location">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                Khao Takiab, Hua Hin
+              </div>
+              <div class="prop-price">฿18,000 / month</div>
+            </div>
+
+            <div class="prop-meta-grid">
+              <div class="prop-meta-item">
+                <div class="prop-meta-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9" />
+                  </svg>
+                </div>
+                <div class="prop-meta-text">
+                  <span class="prop-meta-label">Bedrooms</span>
+                  <span class="prop-meta-value">1</span>
+                </div>
+              </div>
+              <div class="prop-meta-item">
+                <div class="prop-meta-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M10 4 8 6M17 19v2M2 12h20M7 19v2M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
+                  </svg>
+                </div>
+                <div class="prop-meta-text">
+                  <span class="prop-meta-label">Bathrooms</span>
+                  <span class="prop-meta-value">1</span>
+                </div>
+              </div>
+              <div class="prop-meta-item">
+                <div class="prop-meta-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+                  </svg>
+                </div>
+                <div class="prop-meta-text">
+                  <span class="prop-meta-label">Living Area</span>
+                  <span class="prop-meta-value">45 m²</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="prop-section">
+              <h2 class="prop-section-title">Property Description</h2>
+              <div class="prop-desc">
+                <p>Experience the ultimate coastal living in this stunning seaview studio apartment located in the
+                  prestigious Khao Takiab area of Hua Hin. Enjoy breathtaking ocean vistas from your private balcony,
+                  perfect for morning coffees and sunset relaxations.</p>
+                <p>The apartment features a modern open-plan design, fully furnished with high-end appliances and
+                  elegant decor. Residents have exclusive access to a large infinity pool, a state-of-the-art fitness
+                  center, and direct beach access. With 24/7 security and a tranquil environment, this is an ideal
+                  retreat for those seeking luxury and comfort by the sea.</p>
+              </div>
+            </div>
+
+            <div class="prop-section">
+              <h2 class="prop-section-title">Amenities & Features</h2>
+              <div class="amenities-grid">
+                <div class="amenity-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Ocean View
+                </div>
+                <div class="amenity-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Fully Furnished
+                </div>
+                <div class="amenity-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Air Conditioning
+                </div>
+                <div class="amenity-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Swimming Pool
+                </div>
+                <div class="amenity-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Fitness Center
+                </div>
+                <div class="amenity-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  24/7 Security
+                </div>
+                <div class="amenity-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Direct Beach Access
+                </div>
+                <div class="amenity-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Balcony
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <aside class="property-sidebar">
+            <div class="agent-sidebar">
+              <div class="agent-card">
+                <div class="agent-header">
+                  <div class="agent-avatar">S</div>
+                  <div class="agent-info">
+                    <h4>SiamEstates Agent</h4>
+                    <p>Listed 2 days ago</p>
+                  </div>
+                </div>
+
+                <form class="contact-form">
+                  <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Email Address" required>
+                  </div>
+                  <div class="form-group">
+                    <input type="tel" class="form-control" placeholder="Phone Number">
+                  </div>
+                  <div class="form-group">
+                    <textarea class="form-control" placeholder="I am interested in this property..."
+                      required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-contact">Send Message</button>
+                </form>
+
+                <div class="contact-methods">
+                  <button class="contact-method-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                      </path>
+                    </svg>
+                    Call Agent
+                  </button>
+                  <a href="https://wa.me/6621234567" target="_blank" class="contact-method-btn whatsapp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .01 5.403.007 12.04c0 2.123.553 4.197 1.604 6.02L0 24l6.115-1.605a11.776 11.776 0 005.932 1.605h.005c6.634 0 12.038-5.404 12.041-12.042a11.77 11.77 0 00-3.525-8.528z">
+                      </path>
+                    </svg>
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="index.html">
+            <span class="footer-brand-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                <path
+                  d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              </svg>
+            </span>
+            <span class="footer-brand-text-strong">SiamEstates</span>
+          </a>
+          <p class="footer-brand-text">Thailand's premier real estate platform for buying, selling, and renting
+            properties nationwide.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-list">
+            <li><a href="listings.html">All Listings</a></li>
+            <li><a href="listings.html">For Sale</a></li>
+            <li><a href="listings.html">For Rent</a></li>
+            <li><a href="add-property.html">List a Property</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-list">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Our Agents</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Get in touch</h4>
+          <ul class="footer-list footer-list--contact">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              hello@siamestates.com
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              +66 2 123 4567
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-wrap">
+      <div class="container footer-bottom">© 2026 SiamEstates. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="properties.js"></script>
+  <script src="property-renderer.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
